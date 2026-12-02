@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mielo : Puzzle Hexa</title>
+    <meta name="description" content="Mielo, le puzzle de blocs en nid d'abeille : lignes dans 3 directions, 60 niveaux d'aventure, un défi chaque jour." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(120% 80% at 50% 30%, #4a2e15, #1c120b 70%);
+        color: #fcf1df;
+        font: 17px/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        text-align: center;
+      }
+      main {
+        max-width: 560px;
+        padding: 40px 24px;
+      }
+      img {
+        width: 140px;
+        height: 140px;
+        filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.5));
+      }
+      h1 {
+        margin: 18px 0 4px;
+        font-size: 44px;
+        color: #f6b62e;
+      }
+      p {
+        color: #d2bb9c;
+      }
+      .soon {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 12px 22px;
+        border-radius: 16px;
+        background: #f6b62e;
+        color: #2b1703;
+        font-weight: 700;
+      }
+      .studio {
+        display: block;
+        margin: 30px auto 0;
+        width: 150px;
+        height: auto;
+        filter: none;
+      }
+      footer {
+        margin-top: 36px;
+        font-size: 14px;
+      }
+      a {
+        color: #f6b62e;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="icon.svg" alt="Mielo" />
+      <h1>Mielo</h1>
+      <p lang="fr">Le puzzle de blocs en nid d’abeille. Pose les pièces, complète les lignes dans 3 directions, butine les fleurs de 60 niveaux d’aventure et relève un défi chaque jour.</p>
+      <p lang="en">The honeycomb block puzzle. Place pieces, clear lines in 3 directions, gather flowers across 60 adventure levels and take on a new challenge every day.</p>
+      <p lang="es" hidden>El puzle de bloques en panal. Coloca las piezas, borra líneas en 3 direcciones, recoge las flores de 60 niveles de aventura y supera un desafío cada día.</p>
+      <p lang="pt-BR" hidden>O quebra-cabeça de blocos em favo de mel. Encaixe as peças, limpe linhas em 3 direções, colete as flores de 60 níveis de aventura e encare um desafio todo dia.</p>
+      <p lang="de" hidden>Das Block-Puzzle in Wabenform. Lege die Teile, räume Reihen in 3 Richtungen ab, sammle die Blumen in 60 Abenteuer-Leveln und stell dich jeden Tag einer neuen Challenge.</p>
+      <p lang="it" hidden>Il puzzle a blocchi a nido d’ape. Posa i pezzi, elimina linee in 3 direzioni, raccogli i fiori di 60 livelli d’avventura e affronta una sfida ogni giorno.</p>
+      <span class="soon" id="soon">Bientôt sur Google Play</span>
+      <footer><a id="privacy" href="privacy.html">Politique de confidentialité · Privacy policy</a></footer>
+      <img class="studio" src="tiny-hive-games.svg" alt="Tiny Hive Games" />
+    </main>
+    <script>
+      // Le texte dans la langue du visiteur (français et anglais sans JavaScript).
+      const TEXT = {
+        fr: ['Bientôt sur Google Play', 'Politique de confidentialité'],
+        en: ['Coming soon to Google Play', 'Privacy policy'],
+        es: ['Muy pronto en Google Play', 'Política de privacidad'],
+        pt: ['Em breve no Google Play', 'Política de privacidade'],
+        de: ['Bald bei Google Play', 'Datenschutzerklärung'],
+        it: ['Presto su Google Play', 'Informativa sulla privacy'],
+      };
+      const lang = (navigator.language || '').slice(0, 2).toLowerCase();
+      if (TEXT[lang]) {
+        document.documentElement.lang = lang;
+        for (const p of document.querySelectorAll('main > p')) p.hidden = p.lang.slice(0, 2) !== lang;
+        document.getElementById('soon').textContent = TEXT[lang][0];
+        const link = document.getElementById('privacy');
+        link.textContent = TEXT[lang][1];
+        link.href = 'privacy.html#' + lang;
+      }
+    </script>
+  </body>
+</html>
